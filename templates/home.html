@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankMaster Pro 🏦</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .dashboard {
+            /* display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); */
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            flex: 1 1 300px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            background: white;
+        }
+
+        .card i {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* Card colors */
+        .card:nth-child(1) i { color: #28a745; }      /* Create - Green */
+        .card:nth-child(2) i { color: #007bff; }      /* Deposit - Blue */
+        .card:nth-child(3) i { color: #dc3545; }      /* Withdraw - Red */
+        .card:nth-child(4) i { color: #17a2b8; }      /* Details - Teal */
+        .card:nth-child(5) i { color: #ffc107; }      /* Update - Yellow */
+        .card:nth-child(6) i { color: #6f42c1; }      /* Summary - Purple */
+        .card:nth-child(7) i { color: #fd7e14; }      /* Delete - Orange */
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            opacity: 0.8;
+        }
+
+        /* Delete card special style */
+        .card:last-child:hover i {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-university"></i> BankMaster Pro</h1>
+            <p>Secure • Fast • Reliable Banking Solutions</p>
+        </div>
+
+        <div class="dashboard">
+            <div class="card" onclick="location.href='/create'">
+                <i class="fas fa-user-plus"></i>
+                <h3>Create Account</h3>
+                <p>Open a new bank account in minutes</p>
+            </div>
+
+            <div class="card" onclick="location.href='/deposit'">
+                <i class="fas fa-arrow-down"></i>
+                <h3>Deposit Money</h3>
+                <p>Add funds to your account securely</p>
+            </div>
+
+            <div class="card" onclick="location.href='/withdraw'">
+                <i class="fas fa-arrow-up"></i>
+                <h3>Withdraw Money</h3>
+                <p>Withdraw cash from your account</p>
+            </div>
+
+            <div class="card" onclick="location.href='/details'">
+                <i class="fas fa-id-card"></i>
+                <h3>Account Details</h3>
+                <p>View your complete account information</p>
+            </div>
+
+            <div class="card" onclick="location.href='/update'">
+                <i class="fas fa-edit"></i>
+                <h3>Update Details</h3>
+                <p>Modify your personal information</p>
+            </div>
+
+            <div class="card" onclick="location.href='/summary'">
+                <i class="fas fa-chart-line"></i>
+                <h3>Account Summary</h3>
+                <p>View transaction statistics and summary</p>
+            </div>
+
+            <!-- Delete Account Card - New Addition -->
+            <div class="card" onclick="confirmDelete()">
+                <i class="fas fa-trash-alt"></i>
+                <h3>Delete Account</h3>
+                <p>Permanently close your account</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 BankMaster Pro. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        // Confirmation for delete account navigation
+        function confirmDelete() {
+            if (confirm('⚠️ Are you sure you want to access the Delete Account page? This action is permanent and cannot be undone.')) {
+                window.location.href = '/delete';
+            }
+        }
+
+        // Optional: Add confirmation for other sensitive operations
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                // You can add specific confirmations for other cards if needed
+                const href = this.getAttribute('onclick');
+                if (href && href.includes('confirmDelete')) {
+                    // Already handled by confirmDelete function
+                    return;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

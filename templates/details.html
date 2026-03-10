@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Details - BankMaster Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header i {
+            font-size: 3em;
+            color: #17a2b8;
+            margin-bottom: 15px;
+        }
+
+        .header h2 {
+            color: #333;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 1.1em;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #17a2b8;
+            box-shadow: 0 0 0 3px rgba(23, 162, 184, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #17a2b8, #0dcaf0);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(23, 162, 184, 0.3);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .details-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .balance {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .balance .amount {
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .transactions {
+            margin-top: 25px;
+        }
+
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .transaction-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .transaction-icon.deposit {
+            background: #d4edda;
+            color: #28a745;
+        }
+
+        .transaction-icon.withdrawal {
+            background: #f8d7da;
+            color: #dc3545;
+        }
+
+        .transaction-details {
+            flex: 1;
+        }
+
+        .transaction-type {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .transaction-date {
+            font-size: 0.85em;
+            color: #6c757d;
+        }
+
+        .transaction-amount {
+            font-weight: 600;
+        }
+
+        .transaction-amount.deposit {
+            color: #28a745;
+        }
+
+        .transaction-amount.withdrawal {
+            color: #dc3545;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: #666;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .back-link a:hover {
+            color: #17a2b8;
+        }
+
+        .section-title {
+            font-size: 1.2em;
+            color: #333;
+            margin: 20px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #17a2b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <i class="fas fa-id-card"></i>
+            <h2>Account Details</h2>
+            <p>View your complete account information</p>
+        </div>
+
+        {% if success %}
+            <div class="details-card">
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-user"></i> Name</span>
+                    <span class="detail-value">{{ data.name }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-calendar"></i> Age</span>
+                    <span class="detail-value">{{ data.age }} years</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-envelope"></i> Email</span>
+                    <span class="detail-value">{{ data.email }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-credit-card"></i> Account No.</span>
+                    <span class="detail-value" style="font-family: monospace;">{{ data['accountNo.'] }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-calendar-plus"></i> Created</span>
+                    <span class="detail-value">{{ data.created_at }}</span>
+                </div>
+                
+                <div class="balance">
+                    <i class="fas fa-wallet"></i>
+                    <div style="font-size: 0.9em; margin-top: 5px;">Current Balance</div>
+                    <div class="amount">₹{{ "{:,}".format(data.balance) }}</div>
+                </div>
+            </div>
+
+            {% if transactions %}
+            <div class="section-title">
+                <i class="fas fa-history"></i>
+                <span>Recent Transactions</span>
+            </div>
+            
+            <div class="transactions">
+                {% for t in transactions %}
+                <div class="transaction-item">
+                    <div class="transaction-icon {% if t.type == 'DEPOSIT' %}deposit{% else %}withdrawal{% endif %}">
+                        <i class="fas {% if t.type == 'DEPOSIT' %}fa-arrow-down{% else %}fa-arrow-up{% endif %}"></i>
+                    </div>
+                    <div class="transaction-details">
+                        <div class="transaction-type">{{ t.type }}</div>
+                        <div class="transaction-date">{{ t.date }}</div>
+                    </div>
+                    <div class="transaction-amount {% if t.type == 'DEPOSIT' %}deposit{% else %}withdrawal{% endif %}">
+                        {% if t.type == 'DEPOSIT' %}+{% else %}-{% endif %}₹{{ "{:,}".format(t.amount) }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="back-link">
+                <a href="/"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            </div>
+
+        {% else %}
+            {% if error %}
+            <div class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <div>{{ error }}</div>
+            </div>
+            {% endif %}
+
+            <form method="POST">
+                <div class="input-group">
+                    <i class="fas fa-credit-card"></i>
+                    <input type="text" name="account" placeholder="Account Number" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="pin" placeholder="4-Digit PIN" required 
+                           pattern="\d{4}" maxlength="4" inputmode="numeric">
+                </div>
+
+                <button type="submit" class="btn">
+                    <i class="fas fa-search"></i>
+                    Show Details
+                </button>
+            </form>
+
+            <div class="back-link">
+                <a href="/"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Restrict PIN input to only numbers
+        const pinInput = document.querySelector('input[name="pin"]');
+        if (pinInput) {
+            pinInput.addEventListener('input', function(e) {
+                this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4);
+            });
+        }
+    </script>
+</body>
+</html>
